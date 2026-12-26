@@ -1,0 +1,147 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 建玉の合計と上位の集中度
+  en: Open interest and concentration
+description:
+  ja: |-
+    銘柄ごとの建玉の合計、取引者の数、上位 4 者と 8 者が占める割合です。1 行が、1 つの基準日・銘柄・対象です。
+
+    - instruments で先物だけかオプションを含むかを選んでください
+    - オプションを含む値は、四捨五入のため financial_positions と 1 枚違うことがあります
+  en: |-
+    Open interest, number of traders, and the share held by the largest four and eight traders. Each row is one as-of date, contract and instrument type.
+
+    - Filter on instruments
+    - Values with options can differ from financial_positions by one contract because of rounding
+primary_key: [report_date, contract_code, instruments]
+sources: [legacy, financial]
+columns:
+  - name: report_date
+    title:
+      ja: 基準日
+      en: As-of date
+    description:
+      ja: "この日の取引終了時点の持ち高。公表日ではない"
+      en: "Positions as of the close of this day. This is not the release date"
+  - name: contract_code
+    title:
+      ja: 銘柄コード
+      en: Contract code
+    description:
+      ja: "CFTC が市場ごとに付けるコード。contracts と結合できる"
+      en: "Code the CFTC assigns to each market. Joins to contracts"
+    dimension: categorical
+  - name: contract_name
+    title:
+      ja: 銘柄の名前
+      en: Contract name
+    description:
+      ja: "CFTC の英語の名前。円は JAPANESE YEN"
+      en: "English name used by the CFTC, such as JAPANESE YEN"
+    dimension: categorical
+  - name: instruments
+    title:
+      ja: 対象
+      en: Instruments
+    description:
+      ja: "futures_only は先物だけ、futures_and_options は先物とオプション（先物に換算）の合計"
+      en: "futures_only, or futures_and_options with options converted to futures equivalents"
+    dimension: categorical
+  - name: open_interest
+    title:
+      ja: 建玉の合計
+      en: Open interest
+    description:
+      ja: "銘柄全体の未決済の枚数"
+      en: "Total outstanding contracts in the market"
+  - name: open_interest_change
+    title:
+      ja: 建玉の合計の前回差
+      en: Change in open interest
+    description:
+      ja: "CFTC が公表した前回の報告からの増減"
+      en: "Change from the previous report, as published by the CFTC"
+  - name: trader_count
+    title:
+      ja: 取引者数
+      en: Number of traders
+    description:
+      ja: "報告義務のある取引者の数"
+      en: "Traders above the reporting level"
+  - name: long_trader_count
+    title:
+      ja: 買いの取引者数
+      en: Traders with long positions
+    description:
+      ja: "報告義務のある取引者のうち、買いかスプレッドを持つ数"
+      en: "Reportable traders with long or spreading positions"
+  - name: short_trader_count
+    title:
+      ja: 売りの取引者数
+      en: Traders with short positions
+    description:
+      ja: "報告義務のある取引者のうち、売りかスプレッドを持つ数"
+      en: "Reportable traders with short or spreading positions"
+  - name: largest_4_gross_long_percent
+    title:
+      ja: 上位 4 者の買いの総額
+      en: Largest 4 traders, gross long
+    description:
+      ja: "建玉の合計に対する割合（%）。同じ取引者の買いと売りを相殺しない"
+      en: "Percent of open interest, without offsetting each trader's long and short positions"
+  - name: largest_4_gross_short_percent
+    title:
+      ja: 上位 4 者の売りの総額
+      en: Largest 4 traders, gross short
+    description:
+      ja: "建玉の合計に対する割合（%）。同じ取引者の買いと売りを相殺しない"
+      en: "Percent of open interest, without offsetting each trader's long and short positions"
+  - name: largest_8_gross_long_percent
+    title:
+      ja: 上位 8 者の買いの総額
+      en: Largest 8 traders, gross long
+    description:
+      ja: "建玉の合計に対する割合（%）。同じ取引者の買いと売りを相殺しない"
+      en: "Percent of open interest, without offsetting each trader's long and short positions"
+  - name: largest_8_gross_short_percent
+    title:
+      ja: 上位 8 者の売りの総額
+      en: Largest 8 traders, gross short
+    description:
+      ja: "建玉の合計に対する割合（%）。同じ取引者の買いと売りを相殺しない"
+      en: "Percent of open interest, without offsetting each trader's long and short positions"
+  - name: largest_4_net_long_percent
+    title:
+      ja: 上位 4 者の買いの純額
+      en: Largest 4 traders, net long
+    description:
+      ja: "建玉の合計に対する割合（%）。同じ取引者の買いと売りを相殺した後の値"
+      en: "Percent of open interest, after offsetting each trader's long and short positions"
+  - name: largest_4_net_short_percent
+    title:
+      ja: 上位 4 者の売りの純額
+      en: Largest 4 traders, net short
+    description:
+      ja: "建玉の合計に対する割合（%）。同じ取引者の買いと売りを相殺した後の値"
+      en: "Percent of open interest, after offsetting each trader's long and short positions"
+  - name: largest_8_net_long_percent
+    title:
+      ja: 上位 8 者の買いの純額
+      en: Largest 8 traders, net long
+    description:
+      ja: "建玉の合計に対する割合（%）。同じ取引者の買いと売りを相殺した後の値"
+      en: "Percent of open interest, after offsetting each trader's long and short positions"
+  - name: largest_8_net_short_percent
+    title:
+      ja: 上位 8 者の売りの純額
+      en: Largest 8 traders, net short
+    description:
+      ja: "建玉の合計に対する割合（%）。同じ取引者の買いと売りを相殺した後の値"
+      en: "Percent of open interest, after offsetting each trader's long and short positions"
+  - name: published_at
+    title:
+      ja: 公表日時
+      en: Published at
+    description:
+      ja: "CFTC の API に載った日時（UTC）。基準日が 2022 年 9 月 13 日より前の行は空"
+      en: "Time the row appeared in the CFTC API (UTC). Empty for as-of dates before September 13, 2022"

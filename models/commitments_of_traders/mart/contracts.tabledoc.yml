@@ -1,0 +1,105 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 銘柄
+  en: Contracts
+description:
+  ja: |-
+    建玉の報告に出てくる先物の銘柄の一覧です。1 行が 1 つの銘柄です。取引所・分類・取引単位と、どのテーブルに値があるかが分かります。
+
+    - 名前と取引所は、最も新しい報告の値です。途中で取引所が変わった銘柄があります
+  en: |-
+    Futures contracts that appear in the reports. Each row is one contract, with its exchange, classification, contract size and the tables that cover it.
+
+    - Names and exchanges come from the latest report. Some contracts moved between exchanges
+primary_key: [contract_code]
+sources: [legacy, disaggregated, financial, index-trader]
+columns:
+  - name: contract_code
+    title:
+      ja: 銘柄コード
+      en: Contract code
+    description:
+      ja: "CFTC が市場ごとに付けるコード"
+      en: "Code the CFTC assigns to each market"
+    dimension: categorical
+  - name: contract_name
+    title:
+      ja: 銘柄の名前
+      en: Contract name
+    description:
+      ja: "CFTC の英語の名前。円は JAPANESE YEN"
+      en: "English name used by the CFTC, such as JAPANESE YEN"
+    dimension: categorical
+  - name: exchange_code
+    title:
+      ja: 取引所のコード
+      en: Exchange code
+    description:
+      ja: "CFTC のコード。CME はシカゴ・マーカンタイル取引所"
+      en: "CFTC code, such as CME for the Chicago Mercantile Exchange"
+    dimension: categorical
+  - name: exchange_name
+    title:
+      ja: 取引所の名前
+      en: Exchange name
+    description:
+      ja: "元のデータで途中で切れている名前がある。取引所で分けるときは exchange_code を使う"
+      en: "Some names are cut off in the source. Use exchange_code to group by exchange"
+    dimension: categorical
+  - name: commodity_name
+    title:
+      ja: 商品の名前
+      en: Commodity name
+    dimension: categorical
+  - name: commodity_subgroup_name
+    title:
+      ja: 商品の分類
+      en: Commodity subgroup
+    description:
+      ja: "CURRENCY、STOCK INDICES、GRAINS など。空の行は、同じ分類コードの名前が 1 つに決まるときだけ補った"
+      en: "Such as CURRENCY, STOCK INDICES or GRAINS. Blanks are filled only when the subgroup code has a single name"
+    dimension: categorical
+  - name: commodity_group_name
+    title:
+      ja: 商品の大分類
+      en: Commodity group
+    description:
+      ja: "農産物、天然資源、金融商品の 3 つ"
+      en: "Agriculture, natural resources or financial instruments"
+    dimension: categorical
+  - name: contract_units
+    title:
+      ja: 取引単位
+      en: Contract size
+    description:
+      ja: "1 枚の大きさ。円は 1 枚 1,250 万円"
+      en: "Size of one contract, such as JPY 12,500,000 for the yen"
+  - name: has_disaggregated_positions
+    title:
+      ja: 農産物などの表の有無
+      en: In disaggregated positions
+    description:
+      ja: "disaggregated_positions に行があれば true"
+      en: "True if disaggregated_positions has rows for the contract"
+  - name: has_financial_positions
+    title:
+      ja: 通貨・金利などの表の有無
+      en: In financial positions
+    description:
+      ja: "financial_positions に行があれば true"
+      en: "True if financial_positions has rows for the contract"
+  - name: has_index_trader_positions
+    title:
+      ja: 指数連動の表の有無
+      en: In index trader positions
+    description:
+      ja: "index_trader_positions に行があれば true"
+      en: "True if index_trader_positions has rows for the contract"
+  - name: first_report_date
+    title:
+      ja: 最初の基準日
+      en: First as-of date
+  - name: last_report_date
+    title:
+      ja: 最後の基準日
+      en: Last as-of date
