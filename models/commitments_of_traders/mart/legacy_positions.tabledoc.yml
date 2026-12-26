@@ -1,0 +1,143 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 投機筋と実需筋の建玉
+  en: Positions of commercial and noncommercial traders
+description:
+  ja: |-
+    米国の先物・オプションの持ち高を、実需筋・投機筋・小口に分けた表です。1 行が、1 つの基準日・銘柄・対象・区分です。1986 年からあり、全銘柄がそろいます。
+
+    - instruments で先物だけかオプションを含むかを選んでください。両方を足すと二重になります
+    - S&P 500 などの Consolidated は、通常とミニなどをまとめた銘柄です
+    - 1992 年 9 月までは月 2 回、2026 年 12 月 14 日からは週 2 回の基準日です
+  en: |-
+    US futures and options positions split into commercial, noncommercial and small traders. Each row is one as-of date, contract, instrument type and category. Covers every contract, from 1986.
+
+    - Filter on instruments. Adding both values double counts futures
+    - Contracts named Consolidated, such as S&P 500 Consolidated, combine the standard and smaller contracts
+    - As-of dates are twice a month until September 1992 and twice a week from December 14, 2026
+primary_key: [report_date, contract_code, instruments, trader_category]
+sources: [legacy]
+columns:
+  - name: report_date
+    title:
+      ja: 基準日
+      en: As-of date
+    description:
+      ja: "この日の取引終了時点の持ち高。公表日ではない"
+      en: "Positions as of the close of this day. This is not the release date"
+  - name: contract_code
+    title:
+      ja: 銘柄コード
+      en: Contract code
+    description:
+      ja: "CFTC が市場ごとに付けるコード。contracts と結合できる"
+      en: "Code the CFTC assigns to each market. Joins to contracts"
+    dimension: categorical
+  - name: contract_name
+    title:
+      ja: 銘柄の名前
+      en: Contract name
+    description:
+      ja: "CFTC の英語の名前。円は JAPANESE YEN"
+      en: "English name used by the CFTC, such as JAPANESE YEN"
+    dimension: categorical
+  - name: instruments
+    title:
+      ja: 対象
+      en: Instruments
+    description:
+      ja: "futures_only は先物だけ、futures_and_options は先物とオプション（先物に換算）の合計"
+      en: "futures_only, or futures_and_options with options converted to futures equivalents"
+    dimension: categorical
+  - name: trader_category
+    title:
+      ja: 取引者の区分
+      en: Trader category
+    description:
+      ja: "noncommercial は投機筋、commercial は実需筋（ヘッジ目的）、nonreportable は報告義務のない小口"
+      en: "noncommercial (speculators), commercial (hedgers) and nonreportable (small traders below the reporting level)"
+    dimension: categorical
+  - name: long_contracts
+    title:
+      ja: 買い
+      en: Long positions
+    description:
+      ja: "枚数。スプレッドは含まない"
+      en: "Number of contracts, excluding spreading"
+  - name: short_contracts
+    title:
+      ja: 売り
+      en: Short positions
+    description:
+      ja: "枚数。スプレッドは含まない"
+      en: "Number of contracts, excluding spreading"
+  - name: spreading_contracts
+    title:
+      ja: スプレッド
+      en: Spreading positions
+    description:
+      ja: "同じ取引者が限月の違う買いと売りを同数持つ分の枚数。公表されない区分は空"
+      en: "Contracts a trader holds both long and short in different months. Empty for categories without this figure"
+  - name: net_contracts
+    title:
+      ja: 買い越し
+      en: Net positions
+    description:
+      ja: "買いから売りを引いた枚数。マイナスは売り越し"
+      en: "Long minus short, in contracts. Negative means net short"
+  - name: long_contracts_change
+    title:
+      ja: 買いの前回差
+      en: Change in long positions
+    description:
+      ja: "CFTC が公表した前回の報告からの増減"
+      en: "Change from the previous report, as published by the CFTC"
+  - name: short_contracts_change
+    title:
+      ja: 売りの前回差
+      en: Change in short positions
+    description:
+      ja: "CFTC が公表した前回の報告からの増減"
+      en: "Change from the previous report, as published by the CFTC"
+  - name: spreading_contracts_change
+    title:
+      ja: スプレッドの前回差
+      en: Change in spreading positions
+    description:
+      ja: "CFTC が公表した前回の報告からの増減"
+      en: "Change from the previous report, as published by the CFTC"
+  - name: long_trader_count
+    title:
+      ja: 買いの取引者数
+      en: Traders with long positions
+    description:
+      ja: "nonreportable は公表されない"
+      en: "Not published for nonreportable"
+  - name: short_trader_count
+    title:
+      ja: 売りの取引者数
+      en: Traders with short positions
+    description:
+      ja: "nonreportable は公表されない"
+      en: "Not published for nonreportable"
+  - name: spreading_trader_count
+    title:
+      ja: スプレッドの取引者数
+      en: Traders with spreading positions
+    description:
+      ja: "nonreportable は公表されない"
+      en: "Not published for nonreportable"
+  - name: open_interest
+    title:
+      ja: 建玉の合計
+      en: Open interest
+    description:
+      ja: "銘柄全体の未決済の枚数"
+      en: "Total outstanding contracts in the market"
+  - name: published_at
+    title:
+      ja: 公表日時
+      en: Published at
+    description:
+      ja: "CFTC の API に載った日時（UTC）。基準日が 2022 年 9 月 13 日より前の行は空"
+      en: "Time the row appeared in the CFTC API (UTC). Empty for as-of dates before September 13, 2022"

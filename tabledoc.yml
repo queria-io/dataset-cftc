@@ -1,0 +1,52 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: cftc
+title:
+  ja: 米国の先物の建玉（CFTC）
+  en: CFTC Commitments of Traders
+description:
+  ja: |-
+    米国の先物市場で、ヘッジファンドや実需の企業などがどれだけ買い持ち・売り持ちしているかを示す統計です。円・日経平均・米国債・原油・金・小麦など約 1,000 銘柄が入っています。米国の商品先物取引委員会（CFTC）が週 2 回公表します。
+
+    出典：U.S. Commodity Futures Trading Commission, Commitments of Traders を加工して作成。CFTC がこのデータセットを支援・承認しているものではありません
+  en: |-
+    How many futures contracts hedge funds, commercial firms and other traders hold long and short in US markets. Covers about 1,000 contracts, including the yen, Nikkei, Treasuries, crude oil, gold and wheat. Published twice a week by the Commodity Futures Trading Commission (CFTC).
+
+    Source: Created by processing Commitments of Traders data from the U.S. Commodity Futures Trading Commission. The CFTC does not endorse this dataset
+topics:
+  - 先物
+  - 建玉
+  - 投機筋
+  - 為替
+  - 金利
+  - 株価指数
+  - 商品
+  - 米国
+synonyms: [CFTC, COT, Commitments of Traders, IMM ポジション, シカゴ筋, 投機筋のポジション, 建玉明細, 円売り, ヘッジファンド]
+language: en
+spatial_coverage: [US]
+licenses:
+  - public-domain
+sources:
+  - id: legacy
+    title: CFTC Public Reporting Environment, Legacy reports
+    url: https://publicreporting.cftc.gov/d/6dca-aqww
+  - id: disaggregated
+    title: CFTC Public Reporting Environment, Disaggregated reports
+    url: https://publicreporting.cftc.gov/d/72hh-3qpy
+  - id: financial
+    title: CFTC Public Reporting Environment, Traders in Financial Futures reports
+    url: https://publicreporting.cftc.gov/d/gpe5-46if
+  - id: index-trader
+    title: CFTC Public Reporting Environment, Supplemental reports
+    url: https://publicreporting.cftc.gov/d/4zgm-a668
+contributors:
+  - id: cftc
+    title: U.S. Commodity Futures Trading Commission
+    url: https://www.cftc.gov/
+    roles: [rightsHolder]
+update_frequency: weekly
+schemas:
+  - name: commitments_of_traders
+    title:
+      ja: 建玉の報告
+      en: Commitments of Traders
