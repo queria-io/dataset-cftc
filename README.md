@@ -50,3 +50,7 @@ WHERE contract_name ILIKE '%nikkei%';
 - 出典: U.S. Commodity Futures Trading Commission, Commitments of Traders
 - CFTC のウェブサイトの政府情報はパブリックドメインです（[CFTC Web Policy](https://www.cftc.gov/WebPolicy/index.htm)）。CFTC は、再利用するときに出典を示すよう求めています
 - 枚数は CFTC が公表した値です。`net_contracts` は買いから売りを引いて計算しています。日本語の題名と説明は CFTC の公式の翻訳ではありません
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
