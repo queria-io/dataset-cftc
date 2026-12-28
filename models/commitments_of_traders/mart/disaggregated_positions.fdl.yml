@@ -1,20 +1,21 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: commitments_of_traders.disaggregated_positions
 title:
-  ja: 農産物の指数連動の建玉
-  en: Index trader positions in agriculture
+  ja: 農産物・エネルギー・金属の建玉
+  en: Positions in agriculture, energy and metals
 description:
   ja: |-
-    農産物 13 銘柄の持ち高から、商品指数に連動する運用の分を分けた表です。1 行が、1 つの基準日・銘柄・区分です。2006 年からあります。
+    農産物・エネルギー・金属などの先物の持ち高を、取引者の 5 つの区分に分けた表です。1 行が、1 つの基準日・銘柄・対象・区分です。2006 年 6 月からあります。
 
-    - 値はすべて先物とオプションの合計です
-    - noncommercial と commercial は、指数に連動する分を除いた値なので legacy_positions と一致しません
+    - instruments で先物だけかオプションを含むかを選んでください。両方を足すと二重になります
+    - 通貨・金利・株価指数は financial_positions にあります
   en: |-
-    Positions in 13 agricultural contracts with commodity index traders shown separately. Each row is one as-of date, contract and category. Starts in 2006.
+    Positions in agriculture, energy, metals and other commodity futures, split into five trader categories. Each row is one as-of date, contract, instrument type and category. Starts in June 2006.
 
-    - All values combine futures and options
-    - noncommercial and commercial exclude index traders, so they differ from legacy_positions
+    - Filter on instruments. Adding both values double counts futures
+    - Currencies, interest rates and stock indices are in financial_positions
 primary_key: [report_date, contract_code, instruments, trader_category]
-sources: [index-trader]
+sources: [disaggregated]
 columns:
   - name: report_date
     title:
@@ -52,8 +53,8 @@ columns:
       ja: 取引者の区分
       en: Trader category
     description:
-      ja: "index_trader は指数連動の運用、noncommercial は投機筋、commercial は実需筋、nonreportable は小口"
-      en: "index_trader, noncommercial (speculators), commercial (hedgers), or nonreportable (small traders)"
+      ja: "producer_merchant は生産者・商社、swap_dealer はスワップ業者、managed_money は運用業者、nonreportable は小口"
+      en: "producer_merchant, swap_dealer, managed_money, other_reportable, or nonreportable (small traders)"
     dimension: categorical
   - name: long_contracts
     title:
@@ -109,22 +110,22 @@ columns:
       ja: 買いの取引者数
       en: Traders with long positions
     description:
-      ja: "nonreportable は公表されない"
-      en: "Not published for nonreportable"
+      ja: "4 人未満のときは空。nonreportable は公表されない"
+      en: "Empty when fewer than four traders. Not published for nonreportable"
   - name: short_trader_count
     title:
       ja: 売りの取引者数
       en: Traders with short positions
     description:
-      ja: "nonreportable は公表されない"
-      en: "Not published for nonreportable"
+      ja: "4 人未満のときは空。nonreportable は公表されない"
+      en: "Empty when fewer than four traders. Not published for nonreportable"
   - name: spreading_trader_count
     title:
       ja: スプレッドの取引者数
       en: Traders with spreading positions
     description:
-      ja: "nonreportable は公表されない"
-      en: "Not published for nonreportable"
+      ja: "4 人未満のときは空。nonreportable は公表されない"
+      en: "Empty when fewer than four traders. Not published for nonreportable"
   - name: open_interest
     title:
       ja: 建玉の合計
