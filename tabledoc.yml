@@ -13,14 +13,24 @@ description:
 
     Source: Created by processing Commitments of Traders data from the U.S. Commodity Futures Trading Commission. The CFTC does not endorse this dataset
 topics:
-  - 先物
-  - 建玉
-  - 投機筋
-  - 為替
-  - 金利
-  - 株価指数
-  - 商品
-  - 米国
+  ja:
+    - 先物
+    - 建玉
+    - 投機筋
+    - 為替
+    - 金利
+    - 株価指数
+    - 商品
+    - 米国
+  en:
+    - futures
+    - open interest
+    - speculators
+    - exchange rates
+    - interest rates
+    - stock indexes
+    - commodities
+    - United States
 synonyms: [CFTC, COT, Commitments of Traders, IMM ポジション, シカゴ筋, 投機筋のポジション, 建玉明細, 円売り, ヘッジファンド]
 language: en
 spatial_coverage: [US]
